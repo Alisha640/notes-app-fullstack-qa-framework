@@ -1,0 +1,12 @@
+selenium
+pytest
+pytest-html
+allure-pytest
+pytest-rerunfailures
+python-dotenv
+requests
+openpyxl
+webdriver-manager
+pytest-bdd
+jsonschema
+locust

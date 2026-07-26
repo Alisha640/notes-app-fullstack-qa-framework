@@ -1,0 +1,1 @@
+{"uuid": "db8da964-355e-4cbc-9955-61a12a1bd52d", "befores": [{"name": "pytestbdd_stepdef_given_I create two notes titled \"{title_1}\" and \"{title_2}\"", "status": "passed", "start": 1785104597149, "stop": 1785104597149}], "start": 1785104597148, "stop": 1785104608613}

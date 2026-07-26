@@ -1,0 +1,40 @@
+name: Selenium Test Suite
+# name of pipeline
+
+# pipeline runs on push and pull request events to the main branch
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+  # pipeline runs in latest linux env provided by GitHub Actions
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    # setting up chrome nd firefox for tests as linux env does not have browsers installed by default
+    - name: Setup Chrome and Firefox Browsers
+      uses: browser-actions/setup-chrome@v1
+    - name: Setup Firefox Browser
+      uses: browser-actions/setup-firefox@v1
+    # setting up python for running tests
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+      # installing dependencies from requirements.txt file
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+      # runs tests mapping the secrets from GitHub Actions to environment variables for use in the tests
+    - name: Run tests headless
+      env:
+          NOTES_USER_EMAIL: ${{ secrets.NOTES_USER_EMAIL }}
+          NOTES_USER_PASSWORD: ${{ secrets.NOTES_USER_PASSWORD }}
+          NOTES_API_PASSWORD: ${{ secrets.NOTES_API_PASSWORD }}
+      run: py -m pytest tests/ steps/ --headless --alluredir=reports/allure-results
