@@ -1,0 +1,41 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode / packaging
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Secrets / environment files
+.env
+.env.*
+!.env.example
+
+# Pytest
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+pytestdebug.log
+
+# Allure / generated test reports
+reports/allure-results/
+reports/allure-report/
+
+# Local runtime / logs
+*.log
+*.tmp
+*.pid
+.DS_Store
+
+# IDE/editor folders
+.vscode/
+.idea/
