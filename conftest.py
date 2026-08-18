@@ -17,8 +17,10 @@ def api_request():
         try:
             response = requests.request(method, url, timeout=10, **kwargs)
             return response
+        # requests.exceptions.RequestException is the base class for basically all of requests' errors — timeouts, connection errors (server down, DNS failure, no internet), too-many-redirects, SSL errors, etc.
         except requests.exceptions.RequestException as exc:
             pytest.skip(f"API endpoint unavailable: {exc}")
+            # halts that test and marks it as SKIPPED in the test report, with your message attached as the skip reason.
     return _request
 
 
@@ -35,6 +37,7 @@ def driver(request):
         })
         options.add_argument("--incognito")
         options.add_argument("--disable-notifications")
+        #forcing browser to render 1:1 pixel ratio regardless of OS scaling to avoid off landing of elements or entirely missing them
         options.add_argument("--force-device-scale-factor=1")
         options.add_argument("--high-dpi-support=1")
         options.add_argument("--start-maximized")
@@ -46,6 +49,7 @@ def driver(request):
     elif browser == 'firefox':
         options = FirefoxOptions()
         if headless:
+            #setting viewport size explicitly for headless mode to avoid issues with elements not being interactable due to small viewport
             options.add_argument("--width=1920")
             options.add_argument("--height=1080")
             options.add_argument("--headless")
@@ -78,8 +82,8 @@ def pytest_runtest_makereport(item, call):
 @pytest.fixture
 def db_connection():
     conn = sqlite3.connect('test_data/notes.db')
-    conn.execute("DELETE FROM notes") #cleaning up the table before each test to avoid collision of data and to ensure test isolation
-    conn.commit()
-    yield conn
+    conn.execute("DELETE FROM notes") #cleaning up the table so that rows from previous runs dont collide with new inserts
+    # helps avoid; sqlite3.IntegrityError
+    yield conn #test runs here
     conn.close()
 

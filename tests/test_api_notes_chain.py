@@ -2,12 +2,14 @@ import pytest
 import requests
 import allure
 import time
+import uuid
+from datetime import datetime
 from config import NOTES_API_PASSWORD, NOTES_API_REGISTER_URL, NOTES_API_LOGIN_URL, NOTES_API_NOTES_URL, NOTES_API_URL
 
 @allure.title("Verify Full CRUD Lifecycle and Dynamic API Token State Chaining")
 def test_api_chaining(api_request):
     with allure.step("Register a new user everytime with unique email"):
-        unique_email = f"alisha{int(time.time())}@gmail.com"
+        unique_email = f"alisha{int(time.time())}{uuid.uuid4().hex[:8]}@gmail.com"
         register_payload = {
             "name" : "Alisha Khalid",
             "email" : unique_email,

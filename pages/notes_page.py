@@ -42,7 +42,7 @@ class NotesPage(BasePage):
     def enter_note_form_description(self, description):
         def do_enter():
             field = self.wait_for_clickable(self.CREATE_NOTE_FORM_DESCRIPTION)
-            field.click()
+            field.click() #to force browser focus 
             field.clear()
             field.send_keys(description)
             self.wait.until(lambda d: self.driver.find_element(*self.CREATE_NOTE_FORM_DESCRIPTION).get_attribute("value") == description) #ensures that the input actually registered as some frameworks like React may not immediately reflect the input value in the DOM
