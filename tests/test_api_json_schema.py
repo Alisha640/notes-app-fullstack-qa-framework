@@ -2,6 +2,8 @@ import pytest
 import time
 import requests
 import allure
+import uuid
+from datetime import datetime
 from jsonschema import validate
 from config import NOTES_API_URL, NOTES_API_PASSWORD, NOTES_API_REGISTER_URL, NOTES_API_LOGIN_URL,NOTES_API_NOTES_URL
 
@@ -57,7 +59,7 @@ def test_single_note_schema(api_request):
 @allure.title("helper function to register, login and create a note before validating the schema of single note and notes list")
 @allure.severity(allure.severity_level.CRITICAL)
 def register_login_create_note(api_request, note_title):
-    unique_email = f"alisha{int(time.time())}@gmail.com"
+    unique_email = f"alisha{uuid.uuid4().hex[:8]}@gmail.com"
     register_payload = {
         "name" : "Alisha Khalid",
         "email" : unique_email,
